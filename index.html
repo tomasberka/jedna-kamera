@@ -80,10 +80,19 @@ h1{font-size:clamp(52px,11vw,120px);margin:0;letter-spacing:.5px}
   <div class="t">
     <span class="lab">Vánoční film pro tým HelloComp</span><br><span class="sub">18. 12. 2026 · 3 minuty 39 vteřin</span>
     <h1>Jedna kamera</h1>
-    <p class="lead">Rok v HelloComp očima člověka, který ho celý natáčel. Nejdřív komiks, na konci film. Kdo nevydrží, může rovnou dolů.</p>
-    <div class="btns"><a class="btn p" href="#film">Pustit film</a><a class="btn" href="#komiks">Nejdřív komiks</a></div>
+    <p class="lead">Rok v HelloComp očima člověka, který ho celý natáčel. Film je hned pod tímhle. Komiks s replikami najdete níž.</p>
+    <div class="btns"><a class="btn p" href="#film">Pustit film</a><a class="btn" href="#komiks">Komiks</a></div>
   </div>
 </header>
+
+<section class="band film" id="film">
+  <div class="wrap">
+    <h2>Film</h2>
+    <p>Zvuk nahlas. Vydržte až do úplného konce. Ukrajinské titulky zapnete tlačítkem pod videem.</p>
+    <video id="vid" controls playsinline preload="metadata" poster="img/hero.jpg" src="jedna-kamera.mp4"><track id="ua" kind="subtitles" srclang="uk" label="Українська" src="titulky-ua.vtt"></video>
+    <div class="btns" style="margin-top:18px"><button class="btn" id="tit" type="button" aria-pressed="false">Українські субтитри</button></div>
+  </div>
+</section>
 
 <section class="band wish">
   <div class="wrap">
@@ -124,14 +133,6 @@ h1{font-size:clamp(52px,11vw,120px);margin:0;letter-spacing:.5px}
   </div>
 </section>
 
-<section class="band film" id="film">
-  <div class="wrap">
-    <h2>Film</h2>
-    <p>Zvuk nahlas. Vydržte až do úplného konce. Ukrajinské titulky zapnete tlačítkem pod videem.</p>
-    <video id="vid" controls playsinline preload="metadata" poster="img/hero.jpg" src="jedna-kamera.mp4"><track id="ua" kind="subtitles" srclang="uk" label="Українська" src="titulky-ua.vtt"></video>
-    <div class="btns" style="margin-top:18px"><button class="btn" id="tit" type="button" aria-pressed="false">Українські субтитри</button></div>
-  </div>
-</section>
 
 <footer class="band end">
   <h2>Veselý Vánoce, vy magoři!</h2>
