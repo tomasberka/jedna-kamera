@@ -22,7 +22,7 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.snow{animation:none}html{scroll-behavior:auto}}
 
 .hero{position:relative;background:var(--deep)}
-.hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero video{width:100%;aspect-ratio:16/9;background:#000;display:block}
 .hero .t{padding:20px max(5vw,16px) 36px;max-width:1100px;margin:0 auto}
 h1{font-size:clamp(52px,11vw,120px);margin:0;letter-spacing:.5px}
 .lab{display:inline-block;background:var(--blue);color:#fff;padding:6px 12px;font-size:clamp(20px,3vw,28px)}
@@ -76,23 +76,15 @@ h1{font-size:clamp(52px,11vw,120px);margin:0;letter-spacing:.5px}
 <div class="snow" aria-hidden="true"></div>
 
 <header class="hero">
-  <img src="img/hero.jpg" alt="Celý tým HelloComp před pobočkou na Palmovce, hnědý Range Rover a Tomáš s kamerou natáčí selfie">
+  <div id="film" class="topvid"><video id="vid" controls playsinline preload="metadata" poster="img/hero.jpg" src="jedna-kamera.mp4"><track id="ua" kind="subtitles" srclang="uk" label="Українська" src="titulky-ua.vtt"></video></div>
   <div class="t">
     <span class="lab">Vánoční film pro tým HelloComp</span><br><span class="sub">18. 12. 2026 · 3 minuty 39 vteřin</span>
     <h1>Jedna kamera</h1>
-    <p class="lead">Rok v HelloComp očima člověka, který ho celý natáčel. Film je hned pod tímhle. Komiks s replikami najdete níž.</p>
-    <div class="btns"><a class="btn p" href="#film">Pustit film</a><a class="btn" href="#komiks">Komiks</a></div>
+    <p class="lead">Rok v HelloComp očima člověka, který ho celý natáčel. Zvuk nahlas a vydržte až do úplného konce. Komiks s replikami najdete níž.</p>
+    <div class="btns"><button class="btn p" id="hrat" type="button">Pustit film</button><button class="btn" id="tit" type="button" aria-pressed="false">Українські субтитри</button><a class="btn" href="#komiks">Komiks</a></div>
   </div>
 </header>
 
-<section class="band film" id="film">
-  <div class="wrap">
-    <h2>Film</h2>
-    <p>Zvuk nahlas. Vydržte až do úplného konce. Ukrajinské titulky zapnete tlačítkem pod videem.</p>
-    <video id="vid" controls playsinline preload="metadata" poster="img/hero.jpg" src="jedna-kamera.mp4"><track id="ua" kind="subtitles" srclang="uk" label="Українська" src="titulky-ua.vtt"></video>
-    <div class="btns" style="margin-top:18px"><button class="btn" id="tit" type="button" aria-pressed="false">Українські субтитри</button></div>
-  </div>
-</section>
 
 <section class="band wish">
   <div class="wrap">
@@ -171,6 +163,7 @@ document.getElementById("panels").innerHTML=S.map(([j,s,q],i)=>`<figure class="p
 document.getElementById("chips").innerHTML=lidi.map(([j,n])=>`<a class="chip" href="#${id(n)}">${e(j)}</a>`).join("");
 const odp=["Nick: oki","Nick: nech je to top","Nick: ještě jedna verze?","Ne. Zbytek odpovědi je na konci filmu."];
 const tb=document.getElementById("tit"),tv=document.getElementById("vid");tb.addEventListener("click",()=>{const tr=tv.textTracks[0];if(!tr)return;const on=tr.mode!=="showing";tr.mode=on?"showing":"hidden";tb.setAttribute("aria-pressed",String(on));tb.classList.toggle("p",on);});
+document.getElementById("hrat").addEventListener("click",()=>{const v=document.getElementById("vid");v.scrollIntoView({block:"start"});v.play().catch(()=>{});});
 let k=0;const b=document.getElementById("schvalit"),o=document.getElementById("odp");
 b.addEventListener("click",()=>{o.textContent=odp[Math.min(k,odp.length-1)];k++;if(k>=odp.length){b.textContent="Pustit film";b.onclick=()=>{document.getElementById("film").scrollIntoView();const v=document.getElementById("vid");v.play().catch(()=>{});};}});
 }
