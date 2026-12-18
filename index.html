@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jedna kamera</title>
+<meta name="claude:search" content="Vánoční mikrostránka ke krátkému komiksovému filmu Jedna kamera. Návštěvník si přečte vánoční přání a vtipný úvod, najde svou postavu, projde komiks scénu po scéně s replikami a na konci si pustí celý film. K filmu jsou ukrajinské titulky. Noční modrá stránka se sněhem, žlutými jmenovkami a velkými komiksovými obrázky, jako filmový plakát nebo vánoční přání.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1743;--deep:#060f2e;--blue:#1d4fd6;--ink:#f4f6ff;--soft:#b9c3e8;--y:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.lab,.btn,.chip{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(3px 3px at 120px 90px,#fff,transparent),radial-gradient(2px 2px at 220px 160px,#fff,transparent),radial-gradient(2px 2px at 300px 40px,#fff,transparent),radial-gradient(3px 3px at 60px 220px,#fff,transparent);background-size:340px 260px;opacity:.5;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:60px 260px,-40px 260px,30px 260px,-20px 260px,50px 260px}}
+@media(prefers-reduced-motion:reduce){.snow{animation:none}html{scroll-behavior:auto}}
+
+.hero{position:relative;background:var(--deep)}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero .t{padding:20px max(5vw,16px) 36px;max-width:1100px;margin:0 auto}
+h1{font-size:clamp(52px,11vw,120px);margin:0;letter-spacing:.5px}
+.lab{display:inline-block;background:var(--blue);color:#fff;padding:6px 12px;font-size:clamp(20px,3vw,28px)}
+.sub{display:inline-block;background:var(--y);color:#111;padding:3px 10px;font:800 18px/1.2 "Barlow Condensed",sans-serif;margin-top:-2px}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--soft);max-width:36em;margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;font-size:22px;text-decoration:none;border:3px solid var(--y);color:var(--y);background:transparent;cursor:pointer}
+.btn.p{background:var(--y);color:#111}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.wish{background:var(--blue);color:#fff;text-align:center}
+.wish h2{font-size:clamp(40px,7vw,72px);margin:0 0 12px}
+.wish p{max-width:34em;margin:0 auto 10px;font-size:clamp(18px,2.2vw,21px)}
+.wish .sig{font:800 24px/1.2 "Barlow Condensed",sans-serif;color:var(--y);margin-top:16px}
+.intro{background:var(--y);color:#111}
+.intro h2{font-size:clamp(34px,5vw,52px);margin:0 0 18px}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.rules li{background:#fff;border:3px solid #111;padding:16px 18px;font-size:18px;box-shadow:6px 6px 0 #111}
+.rules b{display:block;font:800 26px/1.05 "Barlow Condensed",sans-serif;margin-bottom:6px}
+.ok{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.ok .btn{border-color:#111;color:#111}
+.ok .btn.p{background:#111;color:var(--y)}
+#odp{font:800 26px/1.1 "Barlow Condensed",sans-serif;min-height:30px}
+
+.cast h2,.comic h2,.film h2{font-size:clamp(34px,5vw,52px);margin:0 0 6px}
+.cast p,.comic>.wrap>p,.film p{color:var(--soft);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:var(--blue);color:#fff;text-decoration:none;font-size:22px;border:0}
+.chip:hover{background:var(--y);color:#111}
+
+.comic{background:var(--deep)}
+.panels{display:grid;gap:clamp(22px,3vw,40px)}
+.pan{margin:0;background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;color:#111}
+.pan .im{position:relative}
+.pan .no{position:absolute;right:10px;top:10px;background:#000;color:#fff;font:800 20px/1 "Barlow Condensed",sans-serif;padding:6px 9px}
+.pan figcaption{padding:14px 16px 16px;border-top:4px solid #000}
+.pan .lab{font-size:24px}
+.pan .sub{font-size:17px}
+.pan q{display:block;margin-top:10px;font-size:18px;quotes:"„" "“"}
+@media(min-width:900px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}.pan.big{grid-column:1/-1}}
+
+.film{background:var(--bg)}
+.film video{width:100%;aspect-ratio:16/9;background:#000;border:4px solid #000;box-shadow:8px 8px 0 var(--y)}
+.end{background:var(--blue);text-align:center}
+.end h2{font-size:clamp(40px,7vw,80px);margin:0}
+.end p{margin:10px 0 0;color:#dfe6ff}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="Celý tým HelloComp před pobočkou na Palmovce, hnědý Range Rover a Tomáš s kamerou natáčí selfie">
+  <div class="t">
+    <span class="lab">Vánoční film pro tým HelloComp</span><br><span class="sub">18. 12. 2026 · 3 minuty 39 vteřin</span>
+    <h1>Jedna kamera</h1>
+    <p class="lead">Rok v HelloComp očima člověka, který ho celý natáčel. Nejdřív komiks, na konci film. Kdo nevydrží, může rovnou dolů.</p>
+    <div class="btns"><a class="btn p" href="#film">Pustit film</a><a class="btn" href="#komiks">Nejdřív komiks</a></div>
+  </div>
+</header>
+
+<section class="band wish">
+  <div class="wrap">
+    <h2>Veselé Vánoce!</h2>
+    <p>Díky, že jste si to otevřeli. Tenhle rok jsme udělali spolu a byl to jízda. Ať si o svátcích odpočinete, najíte se, vyspíte a v novém roce to zase rozjedeme. A líp.</p>
+    <p class="sig">Vaše jedna kamera, Tomáš</p>
+  </div>
+</section>
+
+<section class="band intro">
+  <div class="wrap">
+    <h2>Než zmáčknete play</h2>
+    <ul class="rules">
+      <li><b>Kdo se najde, nereklamuje</b>Nos, pleš ani vousy se nevracejí. Kreslil to počítač a ten s vámi nepil.</li>
+      <li><b>Jedna kamera, jeden počítač</b>Komiks se kreslil, rozpohyboval a namlouval na jednom stroji. Ventilátory to slyšely celé.</li>
+      <li><b>Verze 24</b>Tolik verzí to mělo, než to šlo ven. Hlas je Tomášův, jen trochu sebevědomější.</li>
+    </ul>
+    <div class="ok">
+      <button class="btn p" id="schvalit" type="button">Schválit film</button>
+      <span id="odp" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section class="band cast" id="obsazeni">
+  <div class="wrap">
+    <h2>Najděte se</h2>
+    <p>Klikněte na jméno a skočíte rovnou na svůj obrázek.</p>
+    <nav class="chips" id="chips"></nav>
+  </div>
+</section>
+
+<section class="band comic" id="komiks">
+  <div class="wrap">
+    <h2>Komiks</h2>
+    <p>Dvacet obrázků, jak jdou ve filmu za sebou. Pod každým je, co k tomu Tomáš říká.</p>
+    <div class="panels" id="panels"></div>
+  </div>
+</section>
+
+<section class="band film" id="film">
+  <div class="wrap">
+    <h2>Film</h2>
+    <p>Zvuk nahlas. Vydržte až do úplného konce. Ukrajinské titulky zapnete tlačítkem pod videem.</p>
+    <video id="vid" controls playsinline preload="metadata" poster="img/hero.jpg" src="jedna-kamera.mp4"><track id="ua" kind="subtitles" srclang="uk" label="Українська" src="titulky-ua.vtt"></video>
+    <div class="btns" style="margin-top:18px"><button class="btn" id="tit" type="button" aria-pressed="false">Українські субтитри</button></div>
+  </div>
+</section>
+
+<footer class="band end">
+  <h2>Veselý Vánoce, vy magoři!</h2>
+  <p>Vaše jedna kamera, Tomáš</p>
+</footer>
+
+<script>
+{
+const S=[
+["Výloha","Štědrý večer","Tohle není reklama. Tohle je můj rok v HelloComp. Rok s kamerou v ruce. A je co ukazovat."],
+["Gauč","před rokem","Před rokem gauč u kámoše, párty, žádnej plán. Pak jsem se rozhod."],
+["Jedna ráno","","V jednu ráno jsem poslal žádost. Ve tři ráno odepsal Nick. Normální člověk spí. Nick ne. Druhej den jsme si to řekli na rovinu. A bylo jasno."],
+["Nick","","Nicku. Dal jsi mi volnou ruku a jednu větu: nechám to na tebe, nech je to top. Tak je to top. A ty zprávy ve tři ráno? Vrátil jsem ti je ve videích."],
+["Alenka","CEO","Alenko. První pracovní počítač mám od tebe. Nahoru jsem si ho vynes sám, jak jinak. A tvoje výchovná metoda funguje: mluv česky, do píči."],
+["Getty","","Getty! Ty víš, kdy přijdu, dřív než docházka. A letos jsi to oko pustil na design. Teď to vidí každej!"],
+["Olík","","Olíku! Ty vždycky založíš. A Palmovka? Na tu noc si nepamatuju nic. Ty taky ne. Takže dobrá noc!"],
+["Anton","","Antone. Každej panák po osmý večer se počítá. Nabíječku ti odpouštím."],
+["Martin","","Martine. Vzadu v dílně držíš češtinu. A učíš Alenku stavět počítače. Jednou je postaví líp než my všichni."],
+["Sasha","manažer","Sasho! Řídíš to celý na pohodičku. Nikdo neví jak. A ono to jede!"],
+["Maxim","a drahá polovička","Maxime, a Maximova drahá polovičko! Jediný dva lidi v týhle firmě, který stíhaj i normální život!"],
+["Péťa","","Péťo. Ty jsi u toho byl od začátku. Na konci roku končíš a bude to tu znát. Pozdravuj Tuláčka."],
+["Lukáš","","Lukáši! Moc nemluvíš, ale všechno ti běží. Tichej ajťák, na kterýho je vždycky spoleh."],
+["Adam","totální divočák","Adame! Totální divočák. Vysmátej, nezastavitelnej a s fantazií, kterou tady radši nebudu rozvádět. Bez tebe by to tu byla nuda!"],
+["Nováčci","Matěj, Viking, Jirka","A nováčci! Matěj na recepci. Moc toho nenamluví, ale všechno vidí. Viking. Malej, ale Viking. A Jirka. Vysokej jak regál a tichej jak myš. Vítejte v blázinci. Za rok vás točím taky."],
+["Marpo","","Marpo! Vyměnil jsi PlayStation za PC od nás a od ASUSu. Šedesát sedm tisíc lidí to vidělo. A sedí ti to! Díky, že jsi s náma."],
+["Paťa","Czech made man, showman, pařmen","Paťo! Czech made man, showman a pařmen! Vždycky v top káře, vždycky na cestě. V kufru krabice AirPodů a bůhví čeho ještě. Kde zastaví, tam je byznys. A kde je byznys, tam je párty!"],
+["Čísla","celý tým","Objednávka číslo patnáct tisíc! Devět a půl tisíce komentářů pod jednou soutěží! Showroom se čtyřiceti sestavama! Fortnite turnaj s ASUSem! A klukům z ASUSu velký díky, že v tom jedou s náma! To jste udělali vy. Já to natočil. Většinou na první pokus."],
+["Doma","studio","A kde jsem doma? Ve studiu. Černá místnost bez oken. Zní to jako vězení. Pro mě je to ráj. Tam vím přesně, co dělám a proč."],
+["Krásné Vánoce","vaše jedna kamera","Před rokem gauč. Dneska tohle! Dominik přijel Range Roverem, já s kamerou. Vzali jste mě v jednu ráno a udělali jste dobře. Veselý Vánoce, vy magoři!"]
+];
+const lidi=[["Nick",4],["Alenka",5],["Getty",6],["Olík",7],["Anton",8],["Martin",9],["Sasha",10],["Maxim",11],["Péťa",12],["Lukáš",13],["Adam",14],["Matěj",15],["Viking",15],["Jirka",15],["Marpo",16],["Paťa",17],["Dominik",20],["Tomáš",19]];
+const e=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=n=>"s"+String(n).padStart(2,"0");
+document.getElementById("panels").innerHTML=S.map(([j,s,q],i)=>`<figure class="pan${i===0||i===19?" big":""}" id="${id(i+1)}"><div class="im"><img loading="lazy" src="img/${id(i+1)}.jpg" alt="Komiksový obrázek: ${e(j)}"><span class="no">${i+1}/20</span></div><figcaption><span class="lab">${e(j)}</span>${s?`<br><span class="sub">${e(s)}</span>`:""}<q>${e(q)}</q></figcaption></figure>`).join("");
+document.getElementById("chips").innerHTML=lidi.map(([j,n])=>`<a class="chip" href="#${id(n)}">${e(j)}</a>`).join("");
+const odp=["Nick: oki","Nick: nech je to top","Nick: ještě jedna verze?","Ne. Zbytek odpovědi je na konci filmu."];
+const tb=document.getElementById("tit"),tv=document.getElementById("vid");tb.addEventListener("click",()=>{const tr=tv.textTracks[0];if(!tr)return;const on=tr.mode!=="showing";tr.mode=on?"showing":"hidden";tb.setAttribute("aria-pressed",String(on));tb.classList.toggle("p",on);});
+let k=0;const b=document.getElementById("schvalit"),o=document.getElementById("odp");
+b.addEventListener("click",()=>{o.textContent=odp[Math.min(k,odp.length-1)];k++;if(k>=odp.length){b.textContent="Pustit film";b.onclick=()=>{document.getElementById("film").scrollIntoView();const v=document.getElementById("vid");v.play().catch(()=>{});};}});
+}
+</script>
+</body>
+</html>
